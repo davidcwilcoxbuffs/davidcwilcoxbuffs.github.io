@@ -6,7 +6,7 @@ A machine-learning model that estimates **hourly nitrogen dioxide (NO2) at groun
      (find and replace, 10 occurrences). The file names are the ones the notebook saves in figures/overview_v8/. -->
 
 <p align="center">
-  <img class="fig" src="FIGURE_PATH/predicted_no2_grid_ensemble_v8.png" alt="Map of predicted mean ground-level NO2 over Colorado on a 0.1 degree grid, with AQS monitor means as circles and a panel of accuracy statistics" width="100%">
+  <img class="fig" src="./img/predicted_no2_grid_ensemble_v8.png" alt="Map of predicted mean ground-level NO2 over Colorado on a 0.1 degree grid, with AQS monitor means as circles and a panel of accuracy statistics" width="100%">
   <br><em>Figure 1. Predicted ground-level NO2 over Colorado, averaged over 323 days of 2024. Circles are the EPA ground monitors on the same colour scale. The panel on the right lists the accuracy checks against those monitors.</em>
 </p>
 
@@ -37,8 +37,8 @@ A machine-learning model that estimates **hourly nitrogen dioxide (NO2) at groun
 NO2 is a regulated air pollutant that comes mostly from burning fuel: traffic, power plants, industry, and oil and gas operations. What matters for health is the concentration people breathe at the ground. That is measured by EPA ground monitors, and there are few of them. Colorado has 18 NO2 monitors in this study, most of them along the Front Range. Large parts of the state have none.
 
 <p align="center">
-  <img class="fig" src="FIGURE_PATH/model_bounding_box.png" alt="Street map showing the bounding box of the study area around Colorado" width="48%">
-  <img class="fig" src="FIGURE_PATH/aqs_monitors.png" alt="Map of the 59 AQS NO2 monitors in four states, coloured by mean NO2, with the Colorado map area as a dashed box" width="48%">
+  <img class="fig" src="./img/model_bounding_box.png" alt="Street map showing the bounding box of the study area around Colorado" width="48%">
+  <img class="fig" src="./img/aqs_monitors.png" alt="Map of the 59 AQS NO2 monitors in four states, coloured by mean NO2, with the Colorado map area as a dashed box" width="48%">
   <br><em>Figure 2. Left: the area the model is mapped over. Right: the 59 ground monitors used to train and check the model, coloured by their mean NO2. The dashed box is the map area.</em>
 </p>
 
@@ -66,13 +66,13 @@ Everything is for 2024. The ground monitors are used only as the training target
 | Night time lights | NASA Black Marble (VIIRS) 2024 annual composite | Where people and activity are |
 
 <p align="center">
-  <img class="fig" src="FIGURE_PATH/tempo_column.png" alt="Map of the mean TEMPO tropospheric NO2 column over Colorado" width="48%">
-  <img class="fig" src="FIGURE_PATH/era5_example.png" alt="Map of annual mean ERA5 2 metre temperature over Colorado on its 0.25 degree grid" width="48%">
+  <img class="fig" src="./img/tempo_column.png" alt="Map of the mean TEMPO tropospheric NO2 column over Colorado" width="48%">
+  <img class="fig" src="./img/era5_example.png" alt="Map of annual mean ERA5 2 meter temperature over Colorado on its 0.25 degree grid" width="48%">
   <br><em>Figure 3. Left: the mean TEMPO NO2 column on the map grid. Right: one ERA5 weather variable (2 m temperature) on its native grid, which is much coarser than the satellite.</em>
 </p>
 
 <p align="center">
-  <img class="fig" src="FIGURE_PATH/roads.png" alt="Map of interstates and highways in Colorado" width="60%">
+  <img class="fig" src="./img/roads.png" alt="Map of interstates and highways in Colorado" width="60%">
   <br><em>Figure 4. Interstates and highways, the source of the model's road inputs.</em>
 </p>
 
@@ -97,7 +97,7 @@ The model is an **ensemble of four XGBoost models whose predictions are averaged
 - **Size:** 1,500 trees per member, up to 8 questions deep.
 
 <p align="center">
-  <img class="fig" src="FIGURE_PATH/xgboost_inner_workings.png" alt="Four panels: the top of the first decision tree, the 15 most used inputs, leaf sizes by tree number, and three example predictions building up as trees are added" width="100%">
+  <img class="fig" src="./img/xgboost_inner_workings.png" alt="Four panels: the top of the first decision tree, the 15 most used inputs, leaf sizes by tree number, and three example predictions building up as trees are added" width="100%">
   <br><em>Figure 5. Inside one member (road linear). (a) The first questions of the first tree. (b) The inputs its trees rely on most. (c) Later trees make smaller corrections. (d) Three example hours: the prediction builds up as trees are added.</em>
 </p>
 
@@ -124,7 +124,7 @@ The model is an **ensemble of four XGBoost models whose predictions are averaged
 For scale, the mean reading at the monitors is 8.9 µg/m³.
 
 <p align="center">
-  <img class="fig" src="FIGURE_PATH/best_model_checks.png" alt="Three panels: hourly predicted against observed NO2, predicted against observed monitor means by state, and the bias at each Colorado monitor" width="100%">
+  <img class="fig" src="./img/best_model_checks.png" alt="Three panels: hourly predicted against observed NO2, predicted against observed monitor means by state, and the bias at each Colorado monitor" width="100%">
   <br><em>Figure 7. Left: every held-out hour, predicted against observed. Middle: each monitor's mean, predicted against observed. Right: the bias at each Colorado monitor.</em>
 </p>
 
@@ -137,7 +137,7 @@ What the checks show:
 - **Two monitors stand out.** One Denver monitor 50 m from an interstate is under-predicted by 15 µg/m³, and one New Mexico monitor is not captured at all.
 
 <p align="center">
-  <img class="fig" src="FIGURE_PATH/predicted_no2_grid_ensemble_v8_seasons.png" alt="Four small maps of predicted ground NO2 over Colorado for winter, spring, summer and fall" width="100%">
+  <img class="fig" src="./img/predicted_no2_grid_ensemble_v8_seasons.png" alt="Four small maps of predicted ground NO2 over Colorado for winter, spring, summer and fall" width="100%">
   <br><em>Figure 8. The same map by season. Ground NO2 is highest in the colder months, when the air near the ground mixes less.</em>
 </p>
 
