@@ -86,12 +86,14 @@ A training row is one monitor in one hour: the AQS reading, paired with the near
 
 The model is an **ensemble of four XGBoost models whose predictions are averaged**. XGBoost builds many small decision trees one after another, each one correcting the errors left by the trees before it.
 
+The ensemble aspect is a bit of a band-aid, for a lack of a larger dataset. Upon expanding datasets past 2024, and into the whole of the western US. a better-performing standalone is much more possible, and far more efficient. 
+
 | Member | Inputs beyond the shared ones | Predicts |
 |---|---|---|
 | ERA5 linear | surface pressure, night lights | NO2 |
-| ERA5 log | surface pressure, night lights | log(1 + NO2), converted back |
+| ERA5 log | surface pressure, night lights | log(1 + NO2)|
 | road linear | roads | NO2 |
-| road log | roads, night lights | log(1 + NO2), converted back |
+| road log | roads, night lights | log(1 + NO2)|
 
 - **Shared inputs (38):** the TEMPO column (nearest pixel, means within 5 and 12 km, earlier hours, the day's mean), its cloud fraction and uncertainty, the ERA5 weather now and over the previous three hours, and the hour, month and day of week.
 - **Why four members:** the two "linear" members fit high-pollution hours better and the two "log" members fit clean hours better. The ERA5 and road members describe a place in different ways, so they make different mistakes, and averaging cancels part of them.
@@ -134,8 +136,7 @@ What the checks show:
 
 - **It follows the hours.** At a typical monitor the hour-to-hour correlation with the ground reading is 0.75.
 - **It ranks places well.** Monitor means are reproduced with R² 0.74, and 0.81 within Colorado.
-- **It is slightly low overall.** When the model predicts about 30 µg/m³, the monitors read about 32 on average.
-- **The highest hours are missed.** The top tenth of observed hours is under-predicted by 9.5 µg/m³. These are mostly hours the inputs give no warning of.
+- **It is tends to underpredict.** When the model predicts about 30 µg/m³, the monitors read about 32 on average.
 
 <p align="center">
   <img class="fig" src="./img/predicted_no2_grid_ensemble_v8_seasons.png" alt="Four small maps of predicted ground NO2 over Colorado for winter, spring, summer and fall" width="100%">
@@ -147,16 +148,15 @@ On the map (Figure 1), the cities along the Front Range, Grand Junction and Pueb
 ---
 ## 5. Roadmap to final(ish, still working) model
 | Version | What changed | R², monitors held out | R², state held out |
-|---|---|---|---|
+---
 | Ensemble v1 | ERA5 member and road member, averaged | 0.612 | 0.438 |
 | Ensemble v2 | Log-target members, hourly weather history, cleaner column, TEMPO quality fields | 0.660 | 0.482 |
 | Tuned v2 | Deeper trees, more of them | 0.677 | 0.476 |
-| v7 | Night time lights added | 0.682 | 0.509 |
-| v7 balanced | Night lights removed from one member so the members differ more | 0.691 | 0.510 |
+| v7 | Night time lights added | 0.682 | 0.509 | 
 | **v8 (current)** | **Two night-light radii instead of four, and the direction rule** | **0.703** | **0.572** |
 
-**Night lights at two radii: each location gets two fixed numbers from NASA's Black Marble night-time lights: the average brightness within 2 km, which describes the immediate surroundings, and within 10 km, which describes the wider town or city. They mark where people and activity are, letting the model distinguish places that a satellite pixel several kilometers wide cannot. An earlier version used four radii (1, 2, 5 and 10 km), but they carried nearly the same information and gave the model extra ways to memorize individual monitors, so cutting to two improved accuracy in regions the model had never seen.**
-
+**Night lights at two radii: each location gets two fixed numbers from NASA's Black Marble night-time lights: the average brightness within 2 km, which describes the immediate surroundings, and within 10 km, which describes the wider area. They mark where people and activity are, letting the model distinguish places that TEMPO's spatial resolution cannot. An earlier version used four radii (1, 2, 5 and 10 km), but they carried nearly the same information and gave the model extra ways to memorize individual monitors, so cutting to two radii improved accuracy in regions the model had never seen.**
+---
 ## 6. Limits
 
 - **Daylight only.** TEMPO measures in sunlight, so there are no night-time values, and the map is a daytime mean.
