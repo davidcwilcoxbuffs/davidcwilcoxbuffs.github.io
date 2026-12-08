@@ -34,7 +34,7 @@ A machine-learning model that estimates **hourly nitrogen dioxide (NO2) at groun
 
 **Can hourly ground-level NO2 be estimated where there is no ground monitor, using a satellite that only sees the whole column of air?**
 
-NO2 is a regulated air pollutant that comes mostly from burning fuel: traffic, power plants, industry, and oil and gas operations. What matters for health is the concentration people breathe at the ground. That is measured by EPA ground monitors, and there are few of them. Colorado has 18 NO2 monitors in this study, most of them along the Front Range. Large parts of the state have none.
+NO2 is a regulated air pollutant that comes mostly from burning fuel: traffic, power plants, industry, and oil and gas operations. What matters for health is the concentration people breathe at the ground. That is measured by EPA ground monitors, which are sparsely populated and tend to be only in highly populated areas. Colorado has 18 NO2 monitors in this study, most of them along the Front Range. The rest of the state has none essentially. This leads to a gap in reliable ground data, which is needed for an accurate and robust exposure assessment for the state. 
 
 <p align="center">
   <img class="fig" src="./img/model_bounding_box.png" alt="Street map showing the bounding box of the study area around Colorado" width="48%">
@@ -42,14 +42,14 @@ NO2 is a regulated air pollutant that comes mostly from burning fuel: traffic, p
   <br><em>Figure 2. Left: the area the model is mapped over. Right: the 59 ground monitors used to train and check the model, coloured by their mean NO2. The dashed box is the map area.</em>
 </p>
 
-NASA's TEMPO instrument, launched in 2023, changes what is possible. It sits in geostationary orbit and scans North America about once an hour in daylight, at a resolution of a few kilometres. But TEMPO measures the **column**: the total NO2 between the ground and the top of the troposphere. The same column can mean very different ground concentrations:
+NASA's TEMPO instrument, launched in 2023 in geostationary orbit, scans North America about once an hour in daylight, at a resolution of a few kilometers. But TEMPO measures the **column**: the total NO2 between the ground and the top of the troposphere. The same column can mean very different ground concentrations:
 
 - On a still winter morning the air near the ground is trapped in a shallow layer, and the NO2 is concentrated where people breathe.
 - On a windy summer afternoon the same amount of NO2 is mixed through a layer one or two kilometres deep, and the ground value is low.
 
 A satellite pixel also cannot see sources smaller than itself, such as a monitor 50 m from an interstate.
 
-So the question becomes a modelling one: given the column, the weather that controls how it is mixed, and a description of the sources nearby, how well can the ground value be recovered, and how well does that carry to places with no monitor?
+So the question becomes a modeling one: given the column, the weather that controls how it is mixed, and a description of the sources nearby, how well can the ground value be predicted in areas with monitors, and how well does that carry to places with no monitor?
 
 ---
 
@@ -62,7 +62,7 @@ Everything is for 2024. The ground monitors are used only as the training target
 | Hourly ground NO2 | EPA Air Quality System (AQS) monitors | Target and validation |
 | NO2 tropospheric column, cloud fraction, uncertainty | NASA TEMPO, through EPA's RSIG service | How much NO2 is overhead |
 | Boundary layer height, wind, temperature, humidity, heat fluxes, cloud, sunlight | ERA5 reanalysis (ECMWF) | How the column is mixed between the ground and the air above |
-| Primary and secondary roads | US Census TIGER/Line 2024 | Sources too small for a satellite pixel |
+| Primary and secondary roads | US Census TIGER/Line 2024 | Where traffic borne pollution is happening |
 | Night time lights | NASA Black Marble (VIIRS) 2024 annual composite | Where people and activity are |
 
 <p align="center">
@@ -101,7 +101,7 @@ The model is an **ensemble of four XGBoost models whose predictions are averaged
   <br><em>Figure 5. Inside one member (road linear). (a) The first questions of the first tree. (b) The inputs its trees rely on most. (c) Later trees make smaller corrections. (d) Three example hours: the prediction builds up as trees are added.</em>
 </p>
 
-**How it is tested.** A model like this can memorise a monitor, so it is never scored on a monitor it trained on. Two tests are used, both against the AQS readings:
+**How it is tested.** A model like this can memorize a monitor, so it is never scored on a monitor it trained on. Two tests are used, both against the AQS readings:
 
 - **Monitors held out:** the 59 monitors are split into 10 groups, and each group is predicted by a model trained on the other nine.
 - **State held out:** every monitor in one state is removed from training, and that state is then predicted. This is the harder test of whether the model carries to a new region.
@@ -121,7 +121,7 @@ The model is an **ensemble of four XGBoost models whose predictions are averaged
 | Monitors held out, Colorado only | 0.71 | 4.26 µg/m³ | −1.23 |
 | Whole state held out | 0.57 | 4.13 µg/m³ | −0.20 |
 
-For scale, the mean reading at the monitors is 8.9 µg/m³.
+For reference, the mean reading at the monitors is 8.9 µg/m³.
 
 <p align="center">
   <img class="fig" src="./img/best_model_checks.png" alt="Three panels: hourly predicted against observed NO2, predicted against observed monitor means by state, and the bias at each Colorado monitor" width="100%">
@@ -134,7 +134,6 @@ What the checks show:
 - **It ranks places well.** Monitor means are reproduced with R² 0.74, and 0.81 within Colorado.
 - **It is slightly low overall.** When the model predicts about 30 µg/m³, the monitors read about 32 on average.
 - **The highest hours are missed.** The top tenth of observed hours is under-predicted by 9.5 µg/m³. These are mostly hours the inputs give no warning of.
-- **Two monitors stand out.** One Denver monitor 50 m from an interstate is under-predicted by 15 µg/m³, and one New Mexico monitor is not captured at all.
 
 <p align="center">
   <img class="fig" src="./img/predicted_no2_grid_ensemble_v8_seasons.png" alt="Four small maps of predicted ground NO2 over Colorado for winter, spring, summer and fall" width="100%">
@@ -183,12 +182,6 @@ flowchart TD
 | v7 balanced | Night lights removed from one member so the members differ more | 0.691 | 0.510 |
 | **v8 (current)** | **Two night-light radii instead of four, and the direction rule** | **0.703** | **0.572** |
 
-What the trials that were not adopted taught:
-
-- **Population, traffic counts and NOx source inventories** helped the model carry to an unseen state but cost accuracy where monitors exist. Night lights were the first site input to help both.
-- **Weighting high hours more** did not fix the peaks. They are missing information, not missing emphasis.
-- **Training on very clean hours as well** changed little.
-
 ---
 
 ## 6. Limits
@@ -197,10 +190,10 @@ What the trials that were not adopted taught:
 - **One year, one region.** Trained on 2024 in four states of the interior West.
 - **Weaker away from monitors.** R² falls from 0.70 to 0.57 when a whole state is held out, and Wyoming and New Mexico are predicted less well than Colorado and Utah.
 - **Peaks are under-predicted**, and the hour-to-hour misses are the largest part of the error.
-- **Very clean hours are over-predicted** by about 1.5 to 2 µg/m³, because hours below 1 µg/m³ were left out of training.
+- **Very clean hours are over-predicted** by about 1.5 to 2 µg/m³, because hours below 1 µg/m³ were left out of training. 
 - **Brightness is not emissions.** A dark source, such as an oil and gas field, reads low on the map.
 - **No monitors on the eastern plains**, so that part of the map is untested.
-- **The map check at monitors is not independent,** because the final model was trained on those monitors. The held-out scores above are the accuracy estimate.
+- **The map check at monitors is not independent,** because the final model was trained on those monitors. The held-out scores above are the accuracy estimate. 
 
 ---
 
@@ -212,11 +205,6 @@ What the trials that were not adopted taught:
 - US Census Bureau TIGER/Line 2024 primary and secondary roads
 - NASA Black Marble VNP46A4 annual night time lights, 2024
 - Ahmad et al. (2024), *Atmospheric Chemistry and Physics* 24, 9645–9665, and Ahmad et al. (2024), *Chemosphere* 346, 140615: the two-stage design the project started from
-
-<!-- JavaScript: runs on a website (for example GitHub Pages). GitHub's own README viewer removes scripts, and the page still
-     reads correctly there: figures are laid out with plain HTML and the flowchart is drawn by GitHub itself.
-     1. Click a figure to see it full size (click again or press Escape to close).
-     2. Draw the flowchart on sites that do not draw Mermaid diagrams themselves. -->
 <script>
 document.addEventListener('DOMContentLoaded', function () {
   // 1. click-to-enlarge for every figure
@@ -236,7 +224,7 @@ document.addEventListener('DOMContentLoaded', function () {
     img.addEventListener('click', function () { big.src = img.src; big.alt = img.alt; overlay.style.display = 'flex'; });
   });
 
-  // 2. the roadmap flowchart, where the site left it as a code block
+  // 2. the roadmap flowchart
   var blocks = document.querySelectorAll('pre > code.language-mermaid');
   if (!blocks.length) return;
   var s = document.createElement('script');
