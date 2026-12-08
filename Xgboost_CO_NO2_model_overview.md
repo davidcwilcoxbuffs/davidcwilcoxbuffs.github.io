@@ -12,6 +12,33 @@ layout: default
   <br><em>Figure 1. Predicted ground-level NO2 over Colorado averaged over 323 days of 2024. Circles are the EPA ground monitors on the same colour scale. The panel on the right lists the accuracy checks against those monitors.</em>
 </p>
 
+
+<div style="overflow-x: auto;">
+  <table style="width: 100%; border-collapse: collapse; margin: 1em 0;">
+    <tbody>
+      <tr>
+        <th scope="row" style="border: 1px solid #ccc; padding: 8px; text-align: left; background: #f2f2f2;">What it predicts</th>
+        <td style="border: 1px solid #ccc; padding: 8px;">Ground-level NO2 in µg/m³, one value per place and daylight hour</td>
+      </tr>
+      <tr>
+        <th scope="row" style="border: 1px solid #ccc; padding: 8px; text-align: left; background: #f2f2f2;">Inputs</th>
+        <td style="border: 1px solid #ccc; padding: 8px;">TEMPO NO2 column, ERA5 weather, time, roads, night time lights</td>
+      </tr>
+      <tr>
+        <th scope="row" style="border: 1px solid #ccc; padding: 8px; text-align: left; background: #f2f2f2;">Trained and checked against</th>
+        <td style="border: 1px solid #ccc; padding: 8px;">59 EPA AQS ground monitors in Colorado, Utah, New Mexico and Wyoming, 2024</td>
+      </tr>
+      <tr>
+        <th scope="row" style="border: 1px solid #ccc; padding: 8px; text-align: left; background: #f2f2f2;">Accuracy at monitors it never saw</th>
+        <td style="border: 1px solid #ccc; padding: 8px;">R² 0.71, mean absolute error 3.4 µg/m³</td>
+      </tr>
+      <tr>
+        <th scope="row" style="border: 1px solid #ccc; padding: 8px; text-align: left; background: #f2f2f2;">Accuracy in a state it never saw</th>
+        <td style="border: 1px solid #ccc; padding: 8px;">R² 0.52, mean absolute error 4.5 µg/m³</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 | | |
 |---|---|
 | **What it predicts** | Ground-level NO2 in µg/m³, one value per place and daylight hour |
@@ -54,14 +81,6 @@ NASA's TEMPO instrument, launched in 2023 in geostationary orbit, scans North Am
 
 Input data is trained on AQS ground data to create a prediction where ground data is not present. 
 
-
-| Data | Source | Role |
-|---|---|---|
-| Hourly ground NO2 | EPA Air Quality System (AQS) monitors | Target and validation |
-| NO2 tropospheric column, cloud fraction, uncertainty | NASA TEMPO, through EPA's RSIG service | How much NO2 is overhead |
-| Boundary layer height, wind, temperature, humidity, pressure, heat fluxes, cloud, sunlight | ERA5 reanalysis (ECMWF) | How the column is mixed between the ground and the air above |
-| Primary and secondary roads | US Census TIGER/Line 2024 | Where traffic borne pollution is happening |
-| Night time lights | NASA Black Marble (VIIRS) 2024 annual composite | Where people and activity are |
 
 <div style="overflow-x: auto;">
   <table style="width: 100%; border-collapse: collapse; margin: 1em 0;">
@@ -178,12 +197,6 @@ The model is **one XGBoost model that sees every input at once**. XGBoost builds
     </tbody>
   </table>
 </div>
-
-| Test against AQS | R² | Mean absolute error | Bias |
-|---|---|---|---|
-| Monitors held out, all 59 | 0.71 | 3.40 µg/m³ | −0.78 |
-| Monitors held out, Colorado only | 0.74 | 4.06 µg/m³ | −1.81 |
-| Whole state held out | 0.52 | 4.48 µg/m³ | +0.11 |
 
 For reference, the mean reading at the monitors is 8.9 µg/m³.
 
