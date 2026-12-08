@@ -2,14 +2,16 @@
 layout: default
 ---
 
-# Hourly ground-level NO2 from the TEMPO satellite, XGBoost model trained with 2024 data
+# Hourly ground-level NO2 from the TEMPO satellite: the standalone model
 
- **Hourly nitrogen dioxide (NO2) at ground level** across Colorado from satellite, weather and geospatial data, with no ground sensor needed at the place being estimated.
+A single machine-learning model that estimates **hourly nitrogen dioxide (NO2) at ground level** across Colorado from satellite, weather and geospatial data, with no ground sensor needed at the place being estimated.
 
+<!-- Image paths: the input-data figures are in ./img/ (5 files); the model figures are in ./img/standalone/ (5 files). The file names are the ones the notebook
+     NO2_overview_maps_standalone.ipynb saves in figures/standalone_figures/. -->
 
 <p align="center">
   <img class="fig" src="./img/standalone/predicted_no2_grid_standalone_sqrt.png" alt="Map of predicted mean ground-level NO2 over Colorado on a 0.1 degree grid from the standalone model, with AQS monitor means as circles and a panel of accuracy statistics" width="100%">
-  <br><em>Figure 1. Predicted ground-level NO2 over Colorado averaged over 323 days of 2024. Circles are the EPA ground monitors on the same colour scale. The panel on the right lists the accuracy checks against those monitors.</em>
+  <br><em>Figure 1. Predicted ground-level NO2 over Colorado from the standalone model, averaged over 323 days of 2024. Circles are the EPA ground monitors on the same colour scale. The panel on the right lists the accuracy checks against those monitors.</em>
 </p>
 
 | | |
@@ -26,17 +28,16 @@ layout: default
 2. [The data](#2-the-data)
 3. [The model in brief](#3-the-model-in-brief)
 4. [How well it works](#4-how-well-it-works)
-5. [Standalone against the ensemble](#5-standalone-against-the-ensemble)
-6. [Limits](#6-limits)
-7. [Sources](#7-sources)
+5. [Limits](#5-limits)
+6. [Sources](#6-sources)
 
 ---
 
 ## 1. The science question
 
-**Can hourly ground-level NO2 be estimated where there is no ground monitor, using a satellite that only sees the whole column of air? And can one model do it as well as four?**
+**Can hourly ground-level NO2 be estimated where there is no ground monitor, using a satellite that only sees the whole column of air?**
 
-NO2 is a regulated air pollutant that comes mostly from burning fuel: traffic, power plants, industry, and oil and gas operations. What matters for health is the concentration people breathe at the ground. That is measured by EPA ground monitors, which are sparse and tend to be in highly populated areas. Colorado has 18 NO2 monitors in this study, most of them along the Front Range.
+NO2 is a regulated air pollutant that comes mostly from burning fuel: traffic, power plants, industry, and oil and gas operations. What matters for health is the concentration people breathe at the ground. That is measured by EPA ground monitors, which are sparse and tend to be in highly populated areas. Colorado has 18 NO2 monitors in this study, most of them along the Front Range, and most of the rest of the state has none.
 
 <p align="center">
   <img class="fig" src="./img/model_bounding_box.png" alt="Street map showing the bounding box of the study area around Colorado" width="48%">
@@ -49,12 +50,13 @@ NASA's TEMPO instrument, launched in 2023 in geostationary orbit, scans North Am
 - On a winter morning the air near the ground is trapped in a shallow layer, and the NO2 is concentrated where people breathe.
 - On a windy summer day the same amount of NO2 is mixed through a layer one or two kilometres deep, and the ground value is low.
 
+So the question becomes a modeling one: given the column, the weather that controls how it is mixed, and a description of the sources nearby, how well can the ground value be predicted in areas with monitors, and how well does that carry to places with no monitor?
+
 ---
 
 ## 2. The data
 
-Input data is trained on AQS ground data to create a prediction where ground data is not present. 
-
+Everything is for 2024. The ground monitors are used only as the training target and as the truth for checking. No ground reading is an input.
 
 | Data | Source | Role |
 |---|---|---|
@@ -67,7 +69,7 @@ Input data is trained on AQS ground data to create a prediction where ground dat
 <p align="center">
   <img class="fig" src="./img/tempo_column.png" alt="Map of the mean TEMPO tropospheric NO2 column over Colorado" width="48%">
   <img class="fig" src="./img/era5_example.png" alt="Map of annual mean ERA5 2 meter temperature over Colorado on its 0.25 degree grid" width="48%">
-  <br><em>Figure 3. Left: the mean TEMPO NO2 column on the map grid. Right: one ERA5 weather variable (2 m temperature) on its native grid, which is much coarser than the satellite's.</em>
+  <br><em>Figure 3. Left: the mean TEMPO NO2 column on the map grid. Right: one ERA5 weather variable (2 m temperature) on its native grid, which is much coarser than the satellite.</em>
 </p>
 
 <p align="center">
@@ -75,7 +77,7 @@ Input data is trained on AQS ground data to create a prediction where ground dat
   <br><em>Figure 4. Interstates and highways, the source of the model's road inputs.</em>
 </p>
 
-A training row is one monitor in one hour: the AQS reading, paired with the nearest TEMPO pixel within 10 km in the same hour, plus the weather, time, road and night-light values for that place. There are 115,660 such rows, the same rows the ensemble is trained on.
+A training row is one monitor in one hour: the AQS reading, paired with the nearest TEMPO pixel within 10 km in the same hour, plus the weather, time, road and night-light values for that place. There are 115,660 such rows.
 
 ---
 
@@ -83,27 +85,21 @@ A training row is one monitor in one hour: the AQS reading, paired with the near
 
 The model is **one XGBoost model that sees every input at once**. XGBoost builds many small decision trees one after another, each one correcting the errors left by the trees before it.
 
-The ensemble gets its skill from mixing: two kinds of target (NO2 and its logarithm) and two sets of inputs (weather-only and road-based). The standalone replaces each kind of mixing with a single setting:
-
-| What the ensemble mixes | What the standalone does instead |
-|---|---|
-| "Linear" members that fit high-pollution hours and "log" members that fit clean hours | Predicts the **square root** of NO2, which sits between the two |
-| ERA5 members and road members that describe a place in different ways | Uses **all 45 inputs**, and each tree is built from a random half of them |
-
-- **Inputs (45):**  the TEMPO column as the nearest pixel, means within 5 and 12 km, earlier hours and the day's mean; its cloud fraction and uncertainty; the ERA5 weather now and over the previous three hours; the hour, month and day of week), plus surface pressure, night lights within 2 and 10 km, and four road inputs (road length within 1 and 5 km, distance to the nearest interstate and to the nearest highway).
-- **Square-root target:** the model is trained on the square root of the AQS reading and its output is squared to give µg/m³.
-- **Direction rule:** more night light or more road nearby can only raise the prediction, and more distance to a road can only lower it. With only 59 monitors, this stops the trees from using those fixed values as a label for one particular monitor. Essentially limiting the model from "cheating", or memorizing patterns and not the data. 
-- **Size:** 1,500 trees, up to 8 questions deep
+- **Inputs (45):** 38 hourly inputs (the TEMPO column as the nearest pixel, means within 5 and 12 km, earlier hours and the day's mean; its cloud fraction and uncertainty; the ERA5 weather now and over the previous three hours; the hour, month and day of week), surface pressure, night lights within 2 and 10 km, and four road inputs (road length within 1 and 5 km, distance to the nearest interstate and to the nearest highway).
+- **Square-root target:** the model is trained on the square root of the AQS reading and its output is squared to give µg/m³. A model trained on NO2 itself fits high-pollution hours better, and one trained on its logarithm fits clean hours better; the square root sits between the two and was the best of the three on both tests (Section 4).
+- **A random half of the inputs per tree:** each tree is built from 22 of the 45 inputs, so no tree can rely on the same few inputs every time.
+- **Direction rule:** more night light or more road nearby can only raise the prediction, and more distance to a road can only lower it. With only 59 monitors, this stops the trees from using those fixed values as a label for one particular monitor.
+- **Size:** 1,500 trees, up to 8 questions deep.
 
 <p align="center">
   <img class="fig" src="./img/standalone/xgboost_inner_workings_3figs.png" alt="Three panels: the top of the first decision tree, the 15 most used inputs, and leaf sizes by tree number" width="100%">
-  <br><em>Figure 5. Inside the model. (a) The first questions of the first tree. (b) The inputs its trees rely on most: road length within 5 km, the TEMPO column, night lights and the boundary layer height. The six fixed site inputs together account for about 30% of the error reduction. (c) Later trees make smaller corrections.</em> 
+  <br><em>Figure 5. Inside the standalone model. (a) The first questions of the first tree. (b) The inputs its trees rely on most: road length within 5 km, the TEMPO column, night lights and the boundary layer height. The six fixed site inputs together account for about 30% of the error reduction. (c) Later trees make smaller corrections.</em>
 </p>
 
-**How it is tested.** A model like this can memorize a monitor, so it is never scored on a monitor it trained on. Two tests are used, both against the AQS readings, with the same monitor groups as the ensemble: 
+**How it is tested.** A model like this can memorize a monitor, so it is never scored on a monitor it trained on. Two tests are used, both against the AQS readings:
 
 - **Monitors held out:** the 59 monitors are split into 10 groups, and each group is predicted by a model trained on the other nine.
-- **State held out:** every monitor in one state is removed from training, and that state is then predicted. This is the harder test of whether the model carries to a new region. 
+- **State held out:** every monitor in one state is removed from training, and that state is then predicted. This is the harder test of whether the model carries to a new region.
 
 ---
 
@@ -131,28 +127,37 @@ What the checks show:
 
 - **It follows the hours.** At a typical monitor the hour-to-hour correlation with the ground reading is 0.74.
 - **It ranks places well.** Monitor means are reproduced with R² 0.75, and 0.84 within Colorado.
-- **It tends to underpredict.** When the model predicts about 30 µg/m³, the monitors read about 32 on average. In the highest tenth of observed hours the prediction is 9.5 µg/m³ too low, the same as the ensemble.
+- **It tends to underpredict.** When the model predicts about 30 µg/m³, the monitors read about 32 on average. In the highest tenth of observed hours the prediction is 9.5 µg/m³ too low.
 
 <p align="center">
   <img class="fig" src="./img/standalone/predicted_no2_grid_standalone_sqrt_seasons.png" alt="Four small maps of predicted ground NO2 over Colorado for winter, spring, summer and fall" width="100%">
   <br><em>Figure 8. The same map by season. Ground NO2 is highest in the colder months, when the air near the ground mixes less.</em>
 </p>
 
-On the map (Figure 1), the cities along the Front Range, Grand Junction and Pueblo stand out, and the interstates show as lines of higher values. Most of the state is predicted between 1.5 and 2.75 µg/m³, and the statewide mean is 2.35 µg/m³, the same as the ensemble's map.
+On the map (Figure 1), the cities along the Front Range, Grand Junction and Pueblo stand out, and the interstates show as lines of higher values. Most of the state is predicted between 1.5 and 2.75 µg/m³, and the statewide mean is 2.35 µg/m³.
+
+**Choice of target.** Three versions of the model were scored, differing only in what they predict:
+
+| Target | R², monitors held out | Mean absolute error | R², state held out | Mean absolute error |
+|---|---|---|---|---|
+| **Square root of NO2 (this model)** | **0.711** | **3.40** | **0.520** | 4.48 |
+| NO2 | 0.703 | 3.62 | 0.483 | 4.87 |
+| log(1 + NO2) | 0.690 | 3.43 | 0.497 | **4.36** |
 
 ---
 
-## 6. Limits
+## 5. Limits
 
 - **Daylight only.** TEMPO measures in sunlight, so there are no night-time values, and the map is a daytime mean.
 - **One year, one region.** Trained on 2024 in four states of the interior West.
-- **Weaker away from monitors.** R² falls from 0.71 to 0.52 when a whole state is held out. Wyoming and New Mexico are predicted less well than Colorado and Utah.
-- **Peaks are under-predicted.** IE: The near-road monitor in Denver (08-031-0028) is under-predicted by 13 µg/m³.
-- **Clean hours are over-predicted** by about 1 µg/m³ in the lowest tenth of observed hours. Hours below 1 µg/m³ were left out of training. (I will re-add them a later time, this is an artifact in how I designed the training process from an earlier, less accurate model). 
+- **Weaker away from monitors.** R² falls from 0.71 to 0.52 when a whole state is held out. Wyoming and New Mexico are predicted less well than Colorado and Utah, and with Utah held out the model over-predicts there by 2.3 µg/m³. The relation between roads, lights and NO2 learned in three states does not carry cleanly to a fourth.
+- **Peaks are under-predicted.** The near-road monitor in Denver (08-031-0028) is under-predicted by 13 µg/m³.
+- **Clean hours are over-predicted** by about 1 µg/m³ in the lowest tenth of observed hours. Hours below 1 µg/m³ were left out of training.
 - **Brightness is not emissions.** A dark source, such as an oil and gas field, reads low on the map.
 - **No monitors on the eastern plains**, so that part of the map is untested.
 - **The map check at monitors is not independent,** because the final model was trained on those monitors. The held-out scores above are the accuracy estimate.
+- **The settings are only partly tuned.** Only the target and the share of inputs per tree were varied; depth, tree count and learning rate were not searched for this model.
 
 ---
 
-## [7. Sources](/bibliography_NO2_model.md)
+## [6. Sources](/bibliography_NO2_model.md)
