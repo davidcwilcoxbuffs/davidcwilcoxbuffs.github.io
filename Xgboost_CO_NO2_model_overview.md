@@ -113,46 +113,6 @@ Input data is trained on AQS ground data to create a prediction where ground dat
 </div>
 
 
-<div style="overflow-x: auto;">
-  <table style="width: 100%; border-collapse: collapse; margin: 1em 0;">
-    <thead>
-      <tr>
-        <th scope="col" style="border: 1px solid #ccc; padding: 8px; text-align: left; background: #f2f2f2;">Data</th>
-        <th scope="col" style="border: 1px solid #ccc; padding: 8px; text-align: left; background: #f2f2f2;">Source</th>
-        <th scope="col" style="border: 1px solid #ccc; padding: 8px; text-align: left; background: #f2f2f2;">Role</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td style="border: 1px solid #ccc; padding: 8px;">Hourly ground NO2</td>
-        <td style="border: 1px solid #ccc; padding: 8px;">EPA Air Quality System (AQS) monitors</td>
-        <td style="border: 1px solid #ccc; padding: 8px;">Target and validation</td>
-      </tr>
-      <tr>
-        <td style="border: 1px solid #ccc; padding: 8px;">NO2 tropospheric column, cloud fraction, uncertainty</td>
-        <td style="border: 1px solid #ccc; padding: 8px;">NASA TEMPO, through EPA's RSIG service</td>
-        <td style="border: 1px solid #ccc; padding: 8px;">How much NO2 is overhead</td>
-      </tr>
-      <tr>
-        <td style="border: 1px solid #ccc; padding: 8px;">Boundary layer height, wind, temperature, humidity, pressure, heat fluxes, cloud, sunlight</td>
-        <td style="border: 1px solid #ccc; padding: 8px;">ERA5 reanalysis (ECMWF)</td>
-        <td style="border: 1px solid #ccc; padding: 8px;">How the column is mixed between the ground and the air above</td>
-      </tr>
-      <tr>
-        <td style="border: 1px solid #ccc; padding: 8px;">Primary and secondary roads</td>
-        <td style="border: 1px solid #ccc; padding: 8px;">US Census TIGER/Line 2024</td>
-        <td style="border: 1px solid #ccc; padding: 8px;">Where traffic borne pollution is happening</td>
-      </tr>
-      <tr>
-        <td style="border: 1px solid #ccc; padding: 8px;">Night time lights</td>
-        <td style="border: 1px solid #ccc; padding: 8px;">NASA Black Marble (VIIRS) 2024 annual composite</td>
-        <td style="border: 1px solid #ccc; padding: 8px;">Where people and activity are</td>
-      </tr>
-    </tbody>
-  </table>
-</div>
-
-
 <p align="center">
   <img class="fig" src="./img/tempo_column.png" alt="Map of the mean TEMPO tropospheric NO2 column over Colorado" width="48%">
   <img class="fig" src="./img/era5_example.png" alt="Map of annual mean ERA5 2 meter temperature over Colorado on its 0.25 degree grid" width="48%">
