@@ -1,4 +1,9 @@
 
+---
+markdown: kramdown
+kramdown:
+  input: GFM
+
 title: "David Wilcox"
 url: "https://davidcwilcoxbuffs.github.io"  
 baseurl: ""                     
