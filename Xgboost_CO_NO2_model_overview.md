@@ -145,36 +145,7 @@ What the checks show:
 On the map (Figure 1), the cities along the Front Range, Grand Junction and Pueblo stand out, and the interstates show as faint lines of higher values. Most of the state is predicted between 1.5 and 2.5 µg/m³.
 
 ---
-
-## 5. Roadmap of model versions
-
-The project began as a two-stage design taken from two papers on the GEMS satellite over China (Ahmad et al., 2024): first predict an "NO2 mixing height" from weather, then use it to convert the column to a ground value. That stage turned out to be weak here, and predicting ground NO2 directly did as well. Each later step was kept only if it improved the held-out scores.
-
-Solid arrows are the line that led to the current model. Dashed arrows are trials that were not adopted. "R²" is for held-out monitors and "states" for held-out states. The first three boxes were scored on Colorado monitors only, so their numbers are not comparable with the later ones.
-
-```mermaid
-flowchart TD
-    A["Two-stage mixing-height model<br/>weather stations<br/>Colorado only · R² 0.586"]
-    B["ERA5 baseline<br/>direct model, no mixing-height stage<br/>Colorado only · R² 0.586"]
-    C["+ road inputs<br/>Colorado only · R² 0.678"]
-    D["More monitors<br/>59 monitors in four states<br/>R² 0.549"]
-    E["Ensemble v1<br/>ERA5 member + road member, averaged<br/>R² 0.612"]
-    F["Ensemble v2<br/>+ log members, hourly inputs,<br/>cleaner column, TEMPO quality<br/>R² 0.660"]
-    G["Tuned v2<br/>depth 8, 1,500 trees<br/>R² 0.677 · states 0.476"]
-    H["v7<br/>+ night lights in all four members<br/>R² 0.682 · states 0.509"]
-    I["v7 balanced<br/>night lights taken out of road linear<br/>R² 0.691 · states 0.510"]
-    J["v8 (current)<br/>two night-light radii + direction rule<br/>R² 0.703 · states 0.572"]
-    T3["v3: also train on clean hours<br/>not adopted"]
-    T4["v4: population inputs<br/>kept as a candidate only"]
-    T5["v5: extra weight on high hours<br/>not adopted"]
-    T6["v6: traffic and NOx sources<br/>not adopted"]
-    A --> B --> C --> D --> E --> F --> G --> H --> I --> J
-    G -.-> T3
-    G -.-> T4
-    T4 -.-> T5
-    G -.-> T6
-```
-
+## 5. Roadmap to final(ish, still working) model
 | Version | What changed | R², monitors held out | R², state held out |
 |---|---|---|---|
 | Ensemble v1 | ERA5 member and road member, averaged | 0.612 | 0.438 |
@@ -225,22 +196,3 @@ document.addEventListener('DOMContentLoaded', function () {
     img.loading = 'lazy';
     img.addEventListener('click', function () { big.src = img.src; big.alt = img.alt; overlay.style.display = 'flex'; });
   });
-
-  // 2. the roadmap flowchart
-  var blocks = document.querySelectorAll('pre > code.language-mermaid');
-  if (!blocks.length) return;
-  var s = document.createElement('script');
-  s.src = 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js';
-  s.onload = function () {
-    blocks.forEach(function (code) {
-      var div = document.createElement('div');
-      div.className = 'mermaid';
-      div.textContent = code.textContent;
-      code.parentNode.replaceWith(div);
-    });
-    mermaid.initialize({ startOnLoad: false });
-    mermaid.run({ querySelector: '.mermaid' });
-  };
-  document.head.appendChild(s);
-});
-</script>
