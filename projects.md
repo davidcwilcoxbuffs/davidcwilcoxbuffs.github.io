@@ -34,3 +34,7 @@ ___
 
 ### [XGBoost Model Predicting NO2 Ground Measurements Using TEMPO VCD](/Xgboost_CO_NO2_model_overview.md)
 
+---
+
+### [Earth Data Final Project, Bird Sighting Analysis at SpaceXAI Colossus 2 Data Center](/Bird_analysis_datacenter.md)
+
