@@ -99,8 +99,8 @@ The model is an **ensemble of four XGBoost models whose predictions are averaged
 - **Size:** 1,500 trees per member, up to 8 questions deep.
 
 <p align="center">
-  <img class="fig" src="./img/xgboost_inner_workings.png" alt="Four panels: the top of the first decision tree, the 15 most used inputs, leaf sizes by tree number, and three example predictions building up as trees are added" width="100%">
-  <br><em>Figure 5. Inside one member (road linear). (a) The first questions of the first tree. (b) The inputs its trees rely on most. (c) Later trees make smaller corrections. (d) Three example hours: the prediction builds up as trees are added.</em>
+  <img class="fig" src="./img/xgboost_inner_workings_3figs.png" alt="Four panels: the top of the first decision tree, the 15 most used inputs, leaf sizes by tree number, and three example predictions building up as trees are added" width="100%">
+  <br><em>Figure 5. Inside one member (road linear). (a) The first questions of the first tree. (b) The inputs its trees rely on most. (c) Later trees make smaller corrections. </em>
 </p>
 
 **How it is tested.** A model like this can memorize a monitor, so it is never scored on a monitor it trained on. Two tests are used, both against the AQS readings:
