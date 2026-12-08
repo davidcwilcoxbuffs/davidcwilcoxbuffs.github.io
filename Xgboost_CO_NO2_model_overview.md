@@ -39,8 +39,7 @@ layout: default
     </tbody>
   </table>
 </div>
-| | |
-|---|---|
+
 | **What it predicts** | Ground-level NO2 in µg/m³, one value per place and daylight hour |
 | **Inputs** | TEMPO NO2 column, ERA5 weather, time, roads, night time lights |
 | **Trained and checked against** | 59 EPA AQS ground monitors in Colorado, Utah, New Mexico and Wyoming, 2024 |
