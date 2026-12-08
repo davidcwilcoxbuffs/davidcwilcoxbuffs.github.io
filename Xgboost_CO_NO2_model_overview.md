@@ -35,7 +35,7 @@ layout: default
 
 **Can hourly ground-level NO2 be estimated where there is no ground monitor, using a satellite that only sees the whole column of air?**
 
-NO2 is a regulated air pollutant that comes mostly from burning fuel: traffic, power plants, industry, and oil and gas operations. What matters for health is the concentration people breathe at the ground. That is measured by EPA ground monitors, which are sparse and tend to be in highly populated areas. Colorado has 18 NO2 monitors in this study, most of them along the Front Range.
+NO2 is a regulated air pollutant that comes mostly from burning fuel: traffic, power plants, industry, and oil and gas operations. What matters for health is the concentration people breathe at the ground. That is measured by EPA ground monitors, which are sparse and tend to be focused in highly populated areas. Colorado has 18 NO2 monitors in this study, most of them along the Front Range.
 
 <p align="center">
   <img class="fig" src="./img/model_bounding_box.png" alt="Street map showing the bounding box of the study area around Colorado" width="48%">
@@ -46,7 +46,7 @@ NO2 is a regulated air pollutant that comes mostly from burning fuel: traffic, p
 NASA's TEMPO instrument, launched in 2023 in geostationary orbit, scans North America about once an hour in daylight, at a resolution of a few kilometers. But TEMPO measures the **column**: the total NO2 between the ground and the top of the troposphere. The same column can mean very different ground concentrations:
 
 - On a winter morning the air near the ground is trapped in a shallow layer, and the NO2 is concentrated where people breathe.
-- On a windy summer day the same amount of NO2 is mixed through a layer one or two kilometres deep, and the ground value is low.
+- On a windy summer day the same amount of NO2 is mixed through a layer one or two kilometers deep, and the ground value is low.
 
 ---
 
