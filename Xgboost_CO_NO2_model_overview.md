@@ -63,6 +63,46 @@ Input data is trained on AQS ground data to create a prediction where ground dat
 | Primary and secondary roads | US Census TIGER/Line 2024 | Where traffic borne pollution is happening |
 | Night time lights | NASA Black Marble (VIIRS) 2024 annual composite | Where people and activity are |
 
+<div style="overflow-x: auto;">
+  <table style="width: 100%; border-collapse: collapse; margin: 1em 0;">
+    <thead>
+      <tr>
+        <th scope="col" style="border: 1px solid #ccc; padding: 8px; text-align: left; background: #f2f2f2;">Data</th>
+        <th scope="col" style="border: 1px solid #ccc; padding: 8px; text-align: left; background: #f2f2f2;">Source</th>
+        <th scope="col" style="border: 1px solid #ccc; padding: 8px; text-align: left; background: #f2f2f2;">Role</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="border: 1px solid #ccc; padding: 8px;">Hourly ground NO2</td>
+        <td style="border: 1px solid #ccc; padding: 8px;">EPA Air Quality System (AQS) monitors</td>
+        <td style="border: 1px solid #ccc; padding: 8px;">Target and validation</td>
+      </tr>
+      <tr>
+        <td style="border: 1px solid #ccc; padding: 8px;">NO2 tropospheric column, cloud fraction, uncertainty</td>
+        <td style="border: 1px solid #ccc; padding: 8px;">NASA TEMPO, through EPA's RSIG service</td>
+        <td style="border: 1px solid #ccc; padding: 8px;">How much NO2 is overhead</td>
+      </tr>
+      <tr>
+        <td style="border: 1px solid #ccc; padding: 8px;">Boundary layer height, wind, temperature, humidity, pressure, heat fluxes, cloud, sunlight</td>
+        <td style="border: 1px solid #ccc; padding: 8px;">ERA5 reanalysis (ECMWF)</td>
+        <td style="border: 1px solid #ccc; padding: 8px;">How the column is mixed between the ground and the air above</td>
+      </tr>
+      <tr>
+        <td style="border: 1px solid #ccc; padding: 8px;">Primary and secondary roads</td>
+        <td style="border: 1px solid #ccc; padding: 8px;">US Census TIGER/Line 2024</td>
+        <td style="border: 1px solid #ccc; padding: 8px;">Where traffic borne pollution is happening</td>
+      </tr>
+      <tr>
+        <td style="border: 1px solid #ccc; padding: 8px;">Night time lights</td>
+        <td style="border: 1px solid #ccc; padding: 8px;">NASA Black Marble (VIIRS) 2024 annual composite</td>
+        <td style="border: 1px solid #ccc; padding: 8px;">Where people and activity are</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+
 <p align="center">
   <img class="fig" src="./img/tempo_column.png" alt="Map of the mean TEMPO tropospheric NO2 column over Colorado" width="48%">
   <img class="fig" src="./img/era5_example.png" alt="Map of annual mean ERA5 2 meter temperature over Colorado on its 0.25 degree grid" width="48%">
@@ -105,6 +145,39 @@ The model is **one XGBoost model that sees every input at once**. XGBoost builds
   <img class="fig" src="./img/standalone/best_model_overall_stats.png" alt="Table of accuracy statistics for all monitors, Colorado monitors and the state-held-out test" width="100%">
   <br><em>Figure 6. Accuracy against AQS ground monitors that were held out of training.</em>
 </p>
+
+<div style="overflow-x: auto;">
+  <table style="width: 100%; border-collapse: collapse; margin: 1em 0;">
+    <thead>
+      <tr>
+        <th scope="col" style="border: 1px solid #ccc; padding: 8px; text-align: left; background: #f2f2f2;">Test against AQS</th>
+        <th scope="col" style="border: 1px solid #ccc; padding: 8px; text-align: left; background: #f2f2f2;">R²</th>
+        <th scope="col" style="border: 1px solid #ccc; padding: 8px; text-align: left; background: #f2f2f2;">Mean absolute error</th>
+        <th scope="col" style="border: 1px solid #ccc; padding: 8px; text-align: left; background: #f2f2f2;">Bias</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="border: 1px solid #ccc; padding: 8px;">Monitors held out, all 59</td>
+        <td style="border: 1px solid #ccc; padding: 8px;">0.71</td>
+        <td style="border: 1px solid #ccc; padding: 8px;">3.40 µg/m³</td>
+        <td style="border: 1px solid #ccc; padding: 8px;">−0.78</td>
+      </tr>
+      <tr>
+        <td style="border: 1px solid #ccc; padding: 8px;">Monitors held out, Colorado only</td>
+        <td style="border: 1px solid #ccc; padding: 8px;">0.74</td>
+        <td style="border: 1px solid #ccc; padding: 8px;">4.06 µg/m³</td>
+        <td style="border: 1px solid #ccc; padding: 8px;">−1.81</td>
+      </tr>
+      <tr>
+        <td style="border: 1px solid #ccc; padding: 8px;">Whole state held out</td>
+        <td style="border: 1px solid #ccc; padding: 8px;">0.52</td>
+        <td style="border: 1px solid #ccc; padding: 8px;">4.48 µg/m³</td>
+        <td style="border: 1px solid #ccc; padding: 8px;">+0.11</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 
 | Test against AQS | R² | Mean absolute error | Bias |
 |---|---|---|---|
