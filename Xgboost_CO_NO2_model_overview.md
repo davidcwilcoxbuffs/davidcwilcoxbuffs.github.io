@@ -4,7 +4,7 @@ layout: default
 
 # Hourly ground-level NO2 from the TEMPO satellite, XGBoost model trained with 2024 data
 
- **Hourly nitrogen dioxide (NO2) at ground level** across Colorado from satellite, weather and geospatial data, with no ground sensor needed at the place being estimated.
+ **Hourly nitrogen dioxide (NO2) at ground level** across Colorado from satellite, weather, and geospatial data, with no ground sensor needed at the place being estimated.
 
 
 <p align="center">
