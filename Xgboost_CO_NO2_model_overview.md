@@ -44,10 +44,8 @@ NO2 is a regulated air pollutant that comes mostly from burning fuel: traffic, p
 
 NASA's TEMPO instrument, launched in 2023 in geostationary orbit, scans North America about once an hour in daylight, at a resolution of a few kilometers. But TEMPO measures the **column**: the total NO2 between the ground and the top of the troposphere. The same column can mean very different ground concentrations:
 
-- On a still winter morning the air near the ground is trapped in a shallow layer, and the NO2 is concentrated where people breathe.
-- On a windy summer afternoon the same amount of NO2 is mixed through a layer one or two kilometres deep, and the ground value is low.
-
-A satellite pixel also cannot see sources smaller than itself, such as a monitor 50 m from an interstate.
+- On a winter morning the air near the ground is trapped in a shallow layer, and the NO2 is concentrated where people breathe.
+- On a windy summer day the same amount of NO2 is mixed through a layer one or two kilometres deep, and the ground value is low.
 
 So the question becomes a modeling one: given the column, the weather that controls how it is mixed, and a description of the sources nearby, how well can the ground value be predicted in areas with monitors, and how well does that carry to places with no monitor?
 
