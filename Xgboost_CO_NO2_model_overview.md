@@ -39,12 +39,6 @@ layout: default
   </table>
 </div>
 
-| **What it predicts** | Ground-level NO2 in µg/m³, one value per place and daylight hour |
-| **Inputs** | TEMPO NO2 column, ERA5 weather, time, roads, night time lights |
-| **Trained and checked against** | 59 EPA AQS ground monitors in Colorado, Utah, New Mexico and Wyoming, 2024 |
-| **Accuracy at monitors it never saw** | R² 0.71, mean absolute error 3.4 µg/m³ |
-| **Accuracy in a state it never saw** | R² 0.52, mean absolute error 4.5 µg/m³ |
-
 ## Contents
 
 1. [The science question](#1-the-science-question)
@@ -78,6 +72,45 @@ NASA's TEMPO instrument, launched in 2023 in geostationary orbit, scans North Am
 ## 2. The data
 
 Input data is trained on AQS ground data to create a prediction where ground data is not present. 
+
+<div style="overflow-x: auto;">
+  <table style="width: 100%; border-collapse: collapse; margin: 1em 0; color: #222;">
+    <thead>
+      <tr>
+        <th scope="col" style="border: 1px solid #ccc; padding: 8px; text-align: left; background-color: #f2f2f2; color: #222;">Data</th>
+        <th scope="col" style="border: 1px solid #ccc; padding: 8px; text-align: left; color: #fff;">Source</th>
+        <th scope="col" style="border: 1px solid #ccc; padding: 8px; text-align: left; color: #fff;">Role</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; color: #222;"><strong>Hourly ground NO2</strong></td>
+        <td style="border: 1px solid #ccc; padding: 8px; color: #fff;">EPA Air Quality System (AQS) monitors</td>
+        <td style="border: 1px solid #ccc; padding: 8px; color: #fff;">Target and validation</td>
+      </tr>
+      <tr>
+        <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; color: #222;"><strong>NO2 tropospheric column, cloud fraction, uncertainty</strong></td>
+        <td style="border: 1px solid #ccc; padding: 8px; color: #fff;">NASA TEMPO, through EPA's RSIG service</td>
+        <td style="border: 1px solid #ccc; padding: 8px; color: #fff;">How much NO2 is overhead</td>
+      </tr>
+      <tr>
+        <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; color: #222;"><strong>Boundary layer height, wind, temperature, humidity, pressure, heat fluxes, cloud, sunlight</strong></td>
+        <td style="border: 1px solid #ccc; padding: 8px; color: #fff;">ERA5 reanalysis (ECMWF)</td>
+        <td style="border: 1px solid #ccc; padding: 8px; color: #fff;">How the column is mixed between the ground and the air above</td>
+      </tr>
+      <tr>
+        <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; color: #222;"><strong>Primary and secondary roads</strong></td>
+        <td style="border: 1px solid #ccc; padding: 8px; color: #fff;">US Census TIGER/Line 2024</td>
+        <td style="border: 1px solid #ccc; padding: 8px; color: #fff;">Where traffic borne pollution is happening</td>
+      </tr>
+      <tr>
+        <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; color: #222;"><strong>Night time lights</strong></td>
+        <td style="border: 1px solid #ccc; padding: 8px; color: #fff;">NASA Black Marble (VIIRS) 2024 annual composite</td>
+        <td style="border: 1px solid #ccc; padding: 8px; color: #fff;">Where people and activity are</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 
 
 <div style="overflow-x: auto;">
@@ -157,6 +190,40 @@ The model is **one XGBoost model that sees every input at once**. XGBoost builds
 ---
 
 ## 4. How well it works
+
+<div style="overflow-x: auto;">
+  <table style="width: 100%; border-collapse: collapse; margin: 1em 0; color: #222;">
+    <thead>
+      <tr>
+        <th scope="col" style="border: 1px solid #ccc; padding: 8px; text-align: left; background-color: #f2f2f2; color: #222;">Test against AQS</th>
+        <th scope="col" style="border: 1px solid #ccc; padding: 8px; text-align: left; color: #fff;">R²</th>
+        <th scope="col" style="border: 1px solid #ccc; padding: 8px; text-align: left; color: #fff;">Mean absolute error</th>
+        <th scope="col" style="border: 1px solid #ccc; padding: 8px; text-align: left; color: #fff;">Bias</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; color: #222;"><strong>Monitors held out, all 59</strong></td>
+        <td style="border: 1px solid #ccc; padding: 8px; color: #fff;">0.71</td>
+        <td style="border: 1px solid #ccc; padding: 8px; color: #fff;">3.40 µg/m³</td>
+        <td style="border: 1px solid #ccc; padding: 8px; color: #fff;">−0.78</td>
+      </tr>
+      <tr>
+        <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; color: #222;"><strong>Monitors held out, Colorado only</strong></td>
+        <td style="border: 1px solid #ccc; padding: 8px; color: #fff;">0.74</td>
+        <td style="border: 1px solid #ccc; padding: 8px; color: #fff;">4.06 µg/m³</td>
+        <td style="border: 1px solid #ccc; padding: 8px; color: #fff;">−1.81</td>
+      </tr>
+      <tr>
+        <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; color: #222;"><strong>Whole state held out</strong></td>
+        <td style="border: 1px solid #ccc; padding: 8px; color: #fff;">0.52</td>
+        <td style="border: 1px solid #ccc; padding: 8px; color: #fff;">4.48 µg/m³</td>
+        <td style="border: 1px solid #ccc; padding: 8px; color: #fff;">+0.11</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
 
 <p align="center">
   <img class="fig" src="./img/standalone/best_model_overall_stats.png" alt="Table of accuracy statistics for all monitors, Colorado monitors and the state-held-out test" width="100%">
