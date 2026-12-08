@@ -171,11 +171,4 @@ On the map (Figure 1), the cities along the Front Range, Grand Junction and Pueb
 
 ---
 
-## 7. Sources
-
-- EPA Air Quality System (AQS) hourly NO2, and EPA Remote Sensing Information Gateway (RSIG) for TEMPO access
-- NASA TEMPO Level 2 tropospheric NO2
-- ERA5 hourly reanalysis on single levels, Copernicus Climate Change Service
-- US Census Bureau TIGER/Line 2024 primary and secondary roads
-- NASA Black Marble VNP46A4 annual night time lights, 2024
-- Ahmad et al. (2024), *Atmospheric Chemistry and Physics* 24, 9645–9665, and Ahmad et al. (2024), *Chemosphere* 346, 140615: the two-stage design the project started from
+## [7. Sources](/bibliography_NO2_model.md)
