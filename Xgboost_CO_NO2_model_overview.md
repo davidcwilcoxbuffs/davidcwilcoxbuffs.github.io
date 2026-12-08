@@ -17,23 +17,23 @@ layout: default
     <tbody>
       <tr>
         <td style="border: 1px solid #ccc; padding: 8px; text-align: left; background-color: #f2f2f2; color: #222;"><strong>What it predicts</strong></td>
-        <td style="border: 1px solid #ccc; padding: 8px; color: #222;">Ground-level NO2 in µg/m³, one value per place and daylight hour</td>
+        <td style="border: 1px solid #ccc; padding: 8px; color: #fff;">Ground-level NO2 in µg/m³, one value per place and daylight hour</td>
       </tr>
       <tr>
         <td style="border: 1px solid #ccc; padding: 8px; text-align: left; background-color: #f2f2f2; color: #222;"><strong>Inputs</strong></td>
-        <td style="border: 1px solid #ccc; padding: 8px; color: #222;">TEMPO NO2 column, ERA5 weather, time, roads, night time lights</td>
+        <td style="border: 1px solid #ccc; padding: 8px; color: #fff;">TEMPO NO2 column, ERA5 weather, time, roads, night time lights</td>
       </tr>
       <tr>
         <td style="border: 1px solid #ccc; padding: 8px; text-align: left; background-color: #f2f2f2; color: #222;"><strong>Trained and checked against</strong></td>
-        <td style="border: 1px solid #ccc; padding: 8px; color: #222;">59 EPA AQS ground monitors in Colorado, Utah, New Mexico and Wyoming, 2024</td>
+        <td style="border: 1px solid #ccc; padding: 8px; color: #fff;">59 EPA AQS ground monitors in Colorado, Utah, New Mexico and Wyoming, 2024</td>
       </tr>
       <tr>
         <td style="border: 1px solid #ccc; padding: 8px; text-align: left; background-color: #f2f2f2; color: #222;"><strong>Accuracy at monitors it never saw</strong></td>
-        <td style="border: 1px solid #ccc; padding: 8px; color: #222;">R² 0.71, mean absolute error 3.4 µg/m³</td>
+        <td style="border: 1px solid #ccc; padding: 8px; color: #fff;">R² 0.71, mean absolute error 3.4 µg/m³</td>
       </tr>
       <tr>
         <td style="border: 1px solid #ccc; padding: 8px; text-align: left; background-color: #f2f2f2; color: #222;"><strong>Accuracy in a state it never saw</strong></td>
-        <td style="border: 1px solid #ccc; padding: 8px; color: #222;">R² 0.52, mean absolute error 4.5 µg/m³</td>
+        <td style="border: 1px solid #ccc; padding: 8px; color: #fff;">R² 0.52, mean absolute error 4.5 µg/m³</td>
       </tr>
     </tbody>
   </table>
