@@ -1,3 +1,7 @@
+--- 
+layout: default
+---
+
 # Hourly ground-level NO2 from the TEMPO satellite
 
 A machine-learning model that estimates **hourly nitrogen dioxide (NO2) at ground level** across Colorado from satellite, weather and geospatial data, with no ground sensor needed at the place being estimated.
@@ -179,7 +183,7 @@ flowchart TD
 | v7 | Night time lights added | 0.682 | 0.509 |
 | v7 balanced | Night lights removed from one member so the members differ more | 0.691 | 0.510 |
 | **v8 (current)** | **Two night-light radii instead of four, and the direction rule** | **0.703** | **0.572** |
-- **Night lights at two radii:** each location gets two fixed numbers from NASA's Black Marble night-time lights: the average brightness within 2 km, which describes the immediate surroundings, and within 10 km, which describes the wider town or city. They mark where people and activity are, which lets the model tell apart places that a satellite pixel several kilometers wide cannot. An earlier version used four radii (1, 2, 5 and 10 km), but they carried nearly the same information and gave the model extra ways to memorize individual monitors, so cutting to two improved accuracy in regions the model had never seen.
+- Night lights at two radii:** each location gets two fixed numbers from NASA's Black Marble night-time lights: the average brightness within 2 km, which describes the immediate surroundings, and within 10 km, which describes the wider town or city. They mark where people and activity are, which lets the model tell apart places that a satellite pixel several kilometers wide cannot. An earlier version used four radii (1, 2, 5 and 10 km), but they carried nearly the same information and gave the model extra ways to memorize individual monitors, so cutting to two improved accuracy in regions the model had never seen.
 ---
 
 ## 6. Limits
