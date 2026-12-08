@@ -135,7 +135,7 @@ Each point is one week in one zone. Birding visits alone explain the overwhelmin
 - Extend the after period to at least a full year, so the before and after windows cover the same seasons.
 - Compare noise-sensitive and noise-tolerant species, and measure distance to the turbines and data center directly per observation rather than using a single near/control split. 
 
-**Conclusion.** Community science data show no clear change in bird sightings attributable to Colossus 2 so far. Because almost all records come from birders, these datasets currently say more about **birdwatching activity** than about bird populations around the data center. However, given the studied impact of noise and light pollution leading to possible declines in bird populations. A similar, more extended analysis could be impactful regarding the ecological implications of data center implementation, once that data becomes available. 
+**Conclusion.** Community science data show no clear change in bird sightings attributable to Colossus 2 so far. Because almost all records come from birders, these datasets currently say more about birdwatching activity than about bird populations around the data center. However, given the studied impact of noise and light pollution leading to possible declines in bird populations. A similar, more extended analysis could be impactful regarding the ecological implications of data center implementation, once that data becomes available. 
 
 ---
 
