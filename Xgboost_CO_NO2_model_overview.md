@@ -151,6 +151,11 @@ The model is **one XGBoost model that sees every input at once**. XGBoost builds
 
 ## 4. How well it works
 
+<p align="center">
+  <img class="fig" src="./img/standalone/best_model_overall_stats.png" alt="Table of accuracy statistics for all monitors, Colorado monitors and the state-held-out test" width="100%">
+  <br><em>Figure 6. Accuracy against AQS ground monitors that were held out of training.</em>
+</p>
+
 <div style="overflow-x: auto;">
   <table style="width: 100%; border-collapse: collapse; margin: 1em 0; color: #222;">
     <thead>
@@ -179,45 +184,6 @@ The model is **one XGBoost model that sees every input at once**. XGBoost builds
         <td style="border: 1px solid #ccc; padding: 8px; color: #fff;">0.52</td>
         <td style="border: 1px solid #ccc; padding: 8px; color: #fff;">4.48 µg/m³</td>
         <td style="border: 1px solid #ccc; padding: 8px; color: #fff;">+0.11</td>
-      </tr>
-    </tbody>
-  </table>
-</div>
-
-
-<p align="center">
-  <img class="fig" src="./img/standalone/best_model_overall_stats.png" alt="Table of accuracy statistics for all monitors, Colorado monitors and the state-held-out test" width="100%">
-  <br><em>Figure 6. Accuracy against AQS ground monitors that were held out of training.</em>
-</p>
-
-<div style="overflow-x: auto;">
-  <table style="width: 100%; border-collapse: collapse; margin: 1em 0;">
-    <thead>
-      <tr>
-        <th scope="col" style="border: 1px solid #ccc; padding: 8px; text-align: left; background: #f2f2f2;">Test against AQS</th>
-        <th scope="col" style="border: 1px solid #ccc; padding: 8px; text-align: left; background: #f2f2f2;">R²</th>
-        <th scope="col" style="border: 1px solid #ccc; padding: 8px; text-align: left; background: #f2f2f2;">Mean absolute error</th>
-        <th scope="col" style="border: 1px solid #ccc; padding: 8px; text-align: left; background: #f2f2f2;">Bias</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td style="border: 1px solid #ccc; padding: 8px;">Monitors held out, all 59</td>
-        <td style="border: 1px solid #ccc; padding: 8px;">0.71</td>
-        <td style="border: 1px solid #ccc; padding: 8px;">3.40 µg/m³</td>
-        <td style="border: 1px solid #ccc; padding: 8px;">−0.78</td>
-      </tr>
-      <tr>
-        <td style="border: 1px solid #ccc; padding: 8px;">Monitors held out, Colorado only</td>
-        <td style="border: 1px solid #ccc; padding: 8px;">0.74</td>
-        <td style="border: 1px solid #ccc; padding: 8px;">4.06 µg/m³</td>
-        <td style="border: 1px solid #ccc; padding: 8px;">−1.81</td>
-      </tr>
-      <tr>
-        <td style="border: 1px solid #ccc; padding: 8px;">Whole state held out</td>
-        <td style="border: 1px solid #ccc; padding: 8px;">0.52</td>
-        <td style="border: 1px solid #ccc; padding: 8px;">4.48 µg/m³</td>
-        <td style="border: 1px solid #ccc; padding: 8px;">+0.11</td>
       </tr>
     </tbody>
   </table>
